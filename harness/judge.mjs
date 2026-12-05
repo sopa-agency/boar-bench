@@ -16,7 +16,7 @@
 // F9: --ids entries are trimmed; ids not in the questions file are named on stderr (exit 5 with --strict).
 //
 // Usage: node harness/judge.mjs --traces T.jsonl --out J.jsonl [--bench DIR] [--refs FILE] [--ids a,b] [--limit CALLS]
-//          [--seed 7] [--gap-ms 5000] [--judge-model opus] [--system NAME] [--dry-run] [--floor-errored] [--strict] [--allow-splice]
+//          [--seed 7] [--gap-ms 5000] [--judge-model haiku (default; opus only when asked)] [--system NAME] [--dry-run] [--floor-errored] [--strict] [--allow-splice]
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
@@ -37,7 +37,7 @@ const get = (k, d) => (a.includes(k) ? a[a.indexOf(k) + 1] : d);
 const tracesPath = get("--traces"); const out = get("--out");
 if (!tracesPath || !out) throw new Error("--traces and --out are required");
 const seed = Number(get("--seed", "7")); const gapMs = Number(get("--gap-ms", "5000")); const limit = Number(get("--limit", "0"));
-const judgeModel = get("--judge-model", "opus"); const dryRun = a.includes("--dry-run");
+const judgeModel = get("--judge-model", "haiku"); const dryRun = a.includes("--dry-run");
 const sha = (p) => createHash("sha256").update(readFileSync(p)).digest("hex");
 const readJsonl = (p) => readFileSync(p, "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l));
 
