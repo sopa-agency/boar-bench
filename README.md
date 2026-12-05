@@ -52,7 +52,7 @@ The headline measurement is: run an app on the 60 public questions, judge every 
 ```sh
 node harness/validate.mjs my.traces.jsonl                                   # optional strict schema check
 node harness/judge.mjs --traces my.traces.jsonl --out my.judgments.jsonl --bench bench/v0.1 --dry-run   # expect: 57 items, 114 calls
-node harness/judge.mjs --traces my.traces.jsonl --out my.judgments.jsonl --bench bench/v0.1 --strict --floor-errored
+node harness/judge.mjs --traces my.traces.jsonl --out my.judgments.jsonl --bench bench/v0.1 --strict --floor-errored --judge-model opus   # the published numbers are Opus
 python3 metrics/floor_metrics.py --dir . --runs my --questions bench/v0.1/questions.public.jsonl --decline-ratio 0.306
 python3 scorers/score.py --traces my.traces.jsonl --judgments my.judgments.jsonl --bench bench/v0.1 --json my.score.json
 ```

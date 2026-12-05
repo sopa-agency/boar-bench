@@ -21,13 +21,17 @@ ap = argparse.ArgumentParser(); ap.add_argument("--runs", nargs="+", required=Tr
 ap.add_argument("--decline-ratio", type=float); ap.add_argument("--ids"); ap.add_argument("--seed", type=int, default=11); ap.add_argument("--B", type=int, default=2000); ap.add_argument("--floor-missing", action="store_true"); ap.add_argument("--strict", action="store_true"); ap.add_argument("--questions", help="questions jsonl with a category per id: enables the stratified bootstrap (plan default)")
 a = ap.parse_args()
 keep = set(open(a.ids).read().split()) if a.ids else None
-per_run = []; decl_scores = []; ref_all = []; seen = set()
+per_run = []; decl_scores = []; ref_all = []; seen = set(); judges = collections.defaultdict(set)
+def judge_family(r):  # requestedModel (new rows) or the reported judgeModel (legacy rows); floor rows carry no judge
+    m = str(r.get("requestedModel") or r.get("judgeModel") or "").lower()
+    return next((f for f in ("opus", "haiku", "sonnet", "fable") if f in m), m or "unknown")
 for run in a.runs:
     T = {json.loads(l)["itemId"]: json.loads(l) for l in open(f"{a.dir}/{run}.traces.jsonl")}; seen |= set(T)
     J = collections.defaultdict(list)
     for l in open(f"{a.dir}/{run}.judgments.jsonl"):
         r = json.loads(l)
         if r.get("ok"): J[r["queryId"]].append((r.get("order"), r["mapped"]))
+        if r.get("ok") and not r.get("floorScored"): judges[judge_family(r)].add(run)
     d = {}
     for q, ov in J.items():
         if keep and q not in keep: continue
@@ -38,6 +42,8 @@ for run in a.runs:
         d[q] = (s, f); ref_all.append(f)
         if q in T and T[q]["answer"].get("declined"): decl_scores.append(s)
     per_run.append(d)
+if len(judges) > 1:  # Haiku became judge.mjs's default on 2026-12-04: never pool runs judged by different models
+    sys.exit("ERROR mixed judge models across runs: " + "; ".join(f"{k}: {','.join(sorted(v))}" for k, v in sorted(judges.items())))
 items = sorted(set.intersection(*[set(d) for d in per_run]))
 planned = sorted(keep) if keep else sorted(seen | set().union(*[set(d) for d in per_run]))
 print(f"n judged = {len(items)} of n planned = {len(planned)}", file=sys.stderr)
