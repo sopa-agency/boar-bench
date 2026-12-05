@@ -133,7 +133,7 @@ const questions = Object.fromEntries(readJsonl(qPath).map((q) => [q.id, q]));
 const FLOOR_ERRORED = a.includes("--floor-errored"); const STRICT = a.includes("--strict");
 const traces = {}; const erroredIds = new Set();
 for (const t of readJsonl(tracesPath)) { // last trace per item wins
-  if (t.error) { if (FLOOR_ERRORED) traces[t.itemId] = t; else if (!traces[t.itemId]) erroredIds.add(t.itemId); } // without the flag an earlier ok trace still stands (as before)
+  if (t.error) { if (FLOOR_ERRORED) traces[t.itemId] = t; else { delete traces[t.itemId]; erroredIds.add(t.itemId); } } // the last trace wins even when it failed (TRACE-FORMAT.md, issue #1)
   else { erroredIds.delete(t.itemId); traces[t.itemId] = t; }
 }
 const ref = Object.fromEntries(readJsonl(refPath).filter((r) => r.ok).map((r) => [r.id, r]));
@@ -167,6 +167,14 @@ const planned = new Set([...ids, ...floorIds].flatMap((id) => ["boarA", "boarB"]
 const modelOk = (r) => (r.requestedModel !== undefined ? r.requestedModel === judgeModel : r.floorScored || String(r.judgeModel ?? "").includes(judgeModel));
 const PROV = [["tracesSha256", (r) => r.tracesSha256 === tracesSha], ["questionsSha256", (r) => r.questionsSha256 === qSha], ["refsSha256", (r) => r.refsSha256 === refsSha],
               ["judgeVersion", (r) => r.judgeVersion === JUDGE_VERSION], ["model", modelOk], ["sampling", (r) => JSON.stringify(r.sampling) === JSON.stringify(SAMPLING)]];
+// Issue #1: ok rows already in --out for an item dropped because its last trace failed are not planned, so the check
+// below would skip them and they would stay in --out for the scorer to pool. Refuse unless the splice is declared.
+const droppedRows = prev.filter((r) => r.ok && !r.floorScored && droppedErrored.includes(r.queryId));
+if (droppedRows.length) {
+  const msg = `${droppedRows.length} ok rows in ${out} judge items whose last trace now failed (${[...new Set(droppedRows.map((r) => r.queryId))].join(",")})`;
+  if (!ALLOW_SPLICE) { console.error(`STALE: ${msg}. Refusing to resume (exit 7, no call): use a new --out, or pass --allow-splice to declare the splice.`); process.exit(7); }
+  console.warn(`SPLICE (--allow-splice): keeping ${msg}`);
+}
 const stale = prev.filter((r) => r.ok && planned.has(`${r.queryId}|${r.order}`)).map((r) => [r, PROV.filter(([, f]) => !f(r)).map(([k]) => k)]).filter(([, bad]) => bad.length);
 if (stale.length) {
   const by = {}; for (const [, bad] of stale) for (const k of bad) by[k] = (by[k] ?? 0) + 1;
