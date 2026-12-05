@@ -74,7 +74,7 @@ const questions = Object.fromEntries(readJsonl(qPath).map((q) => [q.id, q]));
 const FLOOR_ERRORED = a.includes("--floor-errored"); const STRICT = a.includes("--strict");
 const traces = {}; const erroredIds = new Set();
 for (const t of readJsonl(tracesPath)) { // last trace per item wins
-  if (t.error) { if (FLOOR_ERRORED) traces[t.itemId] = t; else if (!traces[t.itemId]) erroredIds.add(t.itemId); } // without the flag an earlier ok trace still stands (as before)
+  if (t.error) { if (FLOOR_ERRORED) traces[t.itemId] = t; else { delete traces[t.itemId]; erroredIds.add(t.itemId); } } // the last trace wins even when it failed (TRACE-FORMAT.md, issue #1)
   else { erroredIds.delete(t.itemId); traces[t.itemId] = t; }
 }
 const ref = Object.fromEntries(readJsonl(refPath).filter((r) => r.ok).map((r) => [r.id, r]));
