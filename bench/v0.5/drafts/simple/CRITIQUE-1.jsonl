@@ -1,0 +1,87 @@
+{"id": "v05-en-farming-001", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-en-farming-002", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-en-survival-001", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-en-survival-002", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-en-arts-001", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-en-arts-002", "verdict": "keep", "issues": ["Checked: Wikipedia Fresco says neither azurite nor lapis lazuli works well in wet fresco; blue skies/robes added a secco and lost."], "sources": ["https://en.wikipedia.org/wiki/Fresco"]}
+{"id": "v05-en-business-001", "verdict": "keep", "issues": ["Close in topic to v05-pt-negocios-002 (pirâmide financeira), but different scheme and language; acceptable."], "sources": []}
+{"id": "v05-en-business-002", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-en-crypto-001", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-en-crypto-002", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-en-geography-001", "verdict": "fix", "issues": ["Point 2 gives figures sources disagree on: Wikipedia's Tuvalu article gives the highest point as 4.6 m in one section and 7.2 m (Nanumaga) in another, and states no average. The brief says no disputed numbers."], "fixed_rubric": ["Tuvalu is made of low-lying, narrow coral atolls and reef islands with no high ground.", "Its land is only a few metres above sea level (no exact figure required).", "So even modest sea-level rise, together with storm surges, king tides and flooding, threatens most of its land (and salinises its fresh water)."], "sources": ["https://en.wikipedia.org/wiki/Tuvalu"]}
+{"id": "v05-en-geography-002", "verdict": "fix", "issues": ["The '2,168 m' figure is not supported: Wikipedia gives about 2.1 km (6,384.4 km vs 6,382.3 km from Earth's centre). Use 'about 2 km'."], "fixed_rubric": ["Chimborazo, in Ecuador.", "Because the Earth bulges at the equator and Chimborazo is near it, its summit is about 2 km (about 2.1 km) farther from Earth's centre than Everest's.", "Notes that Everest is still the highest above sea level (about 8,849 m vs about 6,263 m for Chimborazo)."], "sources": ["https://en.wikipedia.org/wiki/Chimborazo"]}
+{"id": "v05-en-history-001", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-en-history-002", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-en-homediy-001", "verdict": "fix", "issues": ["Point 4 (open on sunny days) is a detail an expert could fairly omit from a how-to; make it optional."], "fixed_rubric": ["Combine layers: an insulating layer (e.g. quilt batting or sleeping-bag filler), a barrier against air and moisture (e.g. plastic sheeting), and a decorative cover.", "Seal the curtain to the wall or frame around the edges (e.g. magnets or Velcro) and add a cap or box over the top, so air can't circulate behind it.", "Explains why: ordinary curtains insulate little, and air cooled at the glass sinks and pulls more warm room air against the window.", "Optionally: open them on sunny days to let in the sun's heat; not required."], "sources": []}
+{"id": "v05-en-homediy-002", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-en-nature-001", "verdict": "fix", "issues": ["Point 4 demands a prognosis detail (24 hours) an answer focused on first aid can fairly omit; keep 'no antivenom, needs breathing support' and make the 24 h detail optional."], "fixed_rubric": ["Call emergency services immediately (000 in Australia, or the local emergency number) and treat it as an emergency even if the bite is painless: the venom (tetrodotoxin) can cause paralysis and stop breathing within minutes.", "Apply firm pressure over the bite (a pressure-immobilisation bandage, as for a snakebite).", "If breathing weakens or stops, give rescue breaths (artificial respiration/CPR) and keep going until help arrives.", "There is no antivenom; hospitals support breathing (ventilator) until the toxin wears off. Optionally: people who survive the first 24 hours usually recover fully."], "sources": ["https://en.wikipedia.org/wiki/Blue-ringed_octopus"]}
+{"id": "v05-en-nature-002", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-en-school-001", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-en-school-002", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-en-sports-001", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-en-sports-002", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-en-tier-001", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-en-tier-002", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-en-tier-003", "verdict": "fix", "issues": ["Maturity point is wrong for males: Wikipedia says males mature at 5-7 years and females at about 15. Point 1 (listing year) is not what 'why' asks; make it optional."], "fixed_rubric": ["The main cause is habitat loss: the Missouri and Mississippi rivers were dammed and channelized, losing the gravel beds, slow side channels and natural floods it needs to spawn, and dams block its spawning migrations.", "Few young survive in the wild, so natural reproduction is rare.", "It recovers slowly because females take about 15 years to mature (males 5-7) and spawn only every few years.", "Optionally: it was listed as endangered by the U.S. Fish and Wildlife Service in 1990, or hatchery releases/habitat restoration; not required."], "sources": ["https://en.wikipedia.org/wiki/Pallid_sturgeon"]}
+{"id": "v05-en-tier-004", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-en-tier-005", "verdict": "fix", "issues": ["Point 4 (bridge named after her) is not needed to answer 'Who was'; make it optional."], "fixed_rubric": ["An Iowa teenager who, in July 1881, during a storm and flash flood, saw a locomotive fall into Honey Creek when the bridge near Moingona washed out.", "Knowing a passenger train was due, she crossed the high Des Moines River railroad bridge in the dark after her lantern went out (usually told as crawling) to reach the Moingona depot and raise the alarm.", "She then led a rescue party back to save the surviving crewmen.", "Optionally: the Kate Shelley High Bridge near Boone is named in her honor; not required."], "sources": ["https://en.wikipedia.org/wiki/Kate_Shelley"]}
+{"id": "v05-pt-direito-001", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-direito-002", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-direito-003", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-direito-004", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-direito-005", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-direito-006", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-arts-001", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-arts-002", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-arts-003", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-arts-004", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-arts-005", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-arts-006", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-negocios-001", "verdict": "fix", "issues": ["Ponto 1 impreciso: FHC era ministro na criação da URV (MP 434, fev. 1994), mas saiu em 30/03/1994; o real entrou em circulação em 1º de julho de 1994 com Rubens Ricupero na Fazenda."], "fixed_rubric": ["Um plano de estabilização econômica do governo Itamar Franco, elaborado pela equipe de Fernando Henrique Cardoso no Ministério da Fazenda (1993-1994); o real entrou em circulação em 1º de julho de 1994.", "O objetivo era acabar com a hiperinflação, depois de vários planos fracassados (Cruzado, Verão, Collor).", "Criou a URV (Unidade Real de Valor) como etapa de transição para converter preços e salários e depois lançou a nova moeda, o real."], "sources": ["https://pt.wikipedia.org/wiki/Plano_Real"]}
+{"id": "v05-pt-negocios-002", "verdict": "keep", "issues": ["Close in topic to v05-en-business-001 (Ponzi); different language and scheme; acceptable. Lei 1.521/1951 art. 2º IX correct."], "sources": []}
+{"id": "v05-pt-negocios-003", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-negocios-004", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-negocios-005", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-negocios-006", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-comida-001", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-comida-002", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-comida-003", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-comida-004", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-comida-005", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-comida-006", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-geografia-001", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-geografia-002", "verdict": "fix", "issues": ["'Até cerca de 80%' não aparece na Wikipédia em português (só 'alagada em sua maior parte'); número exigido em detalhe que pode variar por fonte. Meses de chuva/seca conferem."], "fixed_rubric": ["Chove muito de outubro a abril, e a seca vai de maio a setembro (aproximadamente).", "O Pantanal é uma planície quase plana na bacia do rio Paraguai; com pouca declividade a água escoa devagar e os rios transbordam.", "Na cheia a maior parte da planície fica inundada; na seca a água recua para rios e lagoas (citar uma porcentagem não é obrigatório)."], "sources": ["https://pt.wikipedia.org/wiki/Pantanal"]}
+{"id": "v05-pt-geografia-003", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-geografia-004", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-geografia-005", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-geografia-006", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-escola-001", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-escola-002", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-escola-003", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-escola-004", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-escola-005", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-escola-006", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-vida-001", "verdict": "keep", "issues": ["Back blows for adults are consistent with 2025 AHA guidance; point already permissive."], "sources": []}
+{"id": "v05-pt-vida-002", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-vida-003", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-vida-004", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-vida-005", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-vida-006", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-historia-001", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-historia-002", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-historia-003", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-historia-004", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-historia-005", "verdict": "keep", "issues": ["Dia da Consciência Negra national holiday since Lei 14.759/2023 (before Aug 2025), so not time-sensitive."], "sources": []}
+{"id": "v05-pt-historia-006", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-natureza-001", "verdict": "fix", "issues": ["Item de perigo sem o número de emergência: o Ministério da Saúde manda procurar atendimento sem demora e, em emergência, ligar SAMU 192 ou Bombeiros 193. Faltam também os 'não faça' básicos (não amarrar, não cortar, nada no local)."], "fixed_rubric": ["Procurar atendimento médico imediatamente (posto de saúde ou hospital de referência) ou ligar para o SAMU (192): o tratamento é no serviço de saúde, não caseiro; criança picada deve ir ao pronto-socorro mesmo que pareça leve.", "O escorpião amarelo (Tityus serrulatus) tem veneno muito tóxico, que age no sistema nervoso; é mais perigoso para crianças pequenas.", "Enquanto isso: lavar o local com água e sabão e pode usar compressa morna para a dor; não amarrar (torniquete), não cortar ou furar, e não passar nada no local.", "No serviço de saúde tratam a dor e, nos casos moderados e graves, aplicam o soro antiescorpiônico."], "sources": ["https://www.gov.br/saude/pt-br/assuntos/saude-com-ciencia/noticias/2024/setembro/esclarecimentos-e-cuidados-sobre-acidentes-com-escorpioes", "https://bvsms.saude.gov.br/bvs/publicacoes/vigilancia_saude_zoonoses_p2.pdf"]}
+{"id": "v05-pt-natureza-002", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-natureza-003", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-natureza-004", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-natureza-005", "verdict": "fix", "issues": ["Ponto 2 errado: tardígrados não produzem trealose suficiente para isso; usam proteínas desordenadas próprias (proteínas específicas de tardígrados, como CAHS) que formam uma matriz vítrea."], "fixed_rubric": ["Entra em criptobiose: seca quase por completo (anidrobiose), encolhe e suspende o metabolismo de forma reversível, podendo ficar assim por anos.", "Produz proteínas protetoras próprias (proteínas específicas de tardígrados, como as CAHS) que formam uma espécie de matriz vítrea e protegem as células na secagem; citar a trealose como mecanismo principal é incorreto.", "Resiste a muita radiação, em parte graças a uma proteína que protege o DNA (Dsup)."], "sources": ["https://en.wikipedia.org/wiki/Tardigrade"]}
+{"id": "v05-pt-natureza-006", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-esportes-001", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-esportes-002", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-esportes-003", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-esportes-004", "verdict": "keep", "issues": [], "sources": []}
+{"id": "v05-pt-esportes-006", "verdict": "fix", "issues": ["4 pontos para 'o que o líbero faz': uniforme e regra de substituição são detalhes que um especialista pode omitir; deixar opcionais."], "fixed_rubric": ["É o jogador especialista em recepção e defesa, no fundo da quadra.", "Não pode bloquear nem atacar a bola acima da altura da rede (pelas regras da FIVB, também não saca).", "Entra e sai no lugar de jogadores de fundo livremente, sem contar no limite de substituições.", "Opcional: usa uniforme de cor diferente dos colegas; não obrigatório."], "sources": []}
+{"id": "v05-pt-esportes-007", "verdict": "fix", "issues": ["Ponto 2 (saibro) não é pedido pela pergunta; deixar opcional."], "fixed_rubric": ["Três vezes: em 1997, 2000 e 2001.", "Opcional: Roland Garros (Aberto da França) é o Grand Slam jogado no saibro; não obrigatório."], "sources": []}
