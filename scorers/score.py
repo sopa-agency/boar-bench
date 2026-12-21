@@ -20,7 +20,7 @@ from scorers.bench import Bench, read_jsonl  # noqa: E402
 from scorers.trace import errored, read_traces, sha256  # noqa: E402
 from scorers import stats  # noqa: E402
 
-SCORER_VERSION = "boar-eval-score 0.1.0 (port of rnd/bench/score/score.py 3cbf85bc)"
+SCORER_VERSION = "boar-eval-score 0.2.0 (port of rnd/bench/score/score.py 3cbf85bc; issue #3: declines at u = 0, item weights)"
 BRIDGE = HERE / "bridge.mjs"
 BOUNTY_BAR = 0.50
 JUDGE_CW_MAX = 1.0
@@ -84,10 +84,14 @@ def race(r):
     return r / (1 + r) if r is not None else None
 
 
-def floor_ratio(pairs):
-    """Floor-adjusted U = sum(m_sys - 1) / sum(m_ref - 1) over judged pairs (rubric minimum 1 removed; the bar is
-    defined on this, not on the raw ratio). No decline zeroing here: pairs are judged answers only."""
-    return sum(p["boarMean"] - 1 for p in pairs) / sum(p["refMean"] - 1 for p in pairs)
+def floor_ratio(pairs, declined=(), weights=None):
+    """Floor-adjusted U = sum(w * (m_sys - 1)) / sum(w * (m_ref - 1)) over judged pairs (rubric minimum 1 removed; the
+    bar is defined on this, not on the raw ratio). RULER-SPEC-v1 3.1: an answer the trace marks declined has u = 0
+    whatever the judge gave it, and keeps its reference mass. Each item weighs its bench `weight` (v0.4: 0.5 on the
+    health_safety items), default 1. Issue #3: before this, declines kept the judge's score and every item weighed 1."""
+    w = weights or {}
+    num = sum(w.get(p.get("queryId"), 1.0) * (0.0 if p.get("queryId") in declined else p["boarMean"] - 1) for p in pairs)
+    return num / sum(w.get(p.get("queryId"), 1.0) * (p["refMean"] - 1) for p in pairs)
 
 
 def bar_verdict(ratio, ci):
@@ -100,14 +104,14 @@ def bar_verdict(ratio, ci):
     return "INCONCLUSIVE (95% CI contains 0.50)"
 
 
-def quality_block(judge_res, n_questions, seed=11):
+def quality_block(judge_res, n_questions, seed=11, declined=(), weights=None):
     s = judge_res["summary"]
     if not s:
         return {"status": "no complete pairs", "n_judged": 0}
     ci = s["qualityRatioCI"]
     pairs = judge_res["pairs"]
-    u = floor_ratio(pairs)
-    u_ci = stats.bootstrap_ci(pairs, floor_ratio, seed=seed + 1)
+    u = floor_ratio(pairs, declined, weights)
+    u_ci = stats.bootstrap_ci(pairs, lambda ps: floor_ratio(ps, declined, weights), seed=seed + 1)
     return {
         "status": "ok", "n_judged": s["n"], "n_questions": n_questions, "coverage": s["n"] / n_questions,
         "quality_ratio": s["qualityRatio"], "quality_ratio_ci95": ci,  # RAW ratio of 1..5 means: not the bar metric
@@ -121,7 +125,8 @@ def quality_block(judge_res, n_questions, seed=11):
         "rubric_system": s["rubricBoar"], "rubric_ref": s["rubricRef"],
         "judge_meta": judge_res["judgeMeta"], "single_order_dropped": judge_res["singleOrderDropped"],
         "method": "judge-core.mjs summarize(): raw ratio = sum mean-rubric(system) / sum mean-rubric(ref) over pairs; "
-                  "floor_adjusted_u = sum (m_sys - 1) / sum (m_ref - 1), the bounty-bar metric (bootstrap seed+1); "
+                  "floor_adjusted_u = sum w (m_sys - 1) / sum w (m_ref - 1), a trace-declined answer at u = 0 and w = the item's "
+                  "bench weight (default 1), the bounty-bar metric (bootstrap seed+1); "
                   "both A/B orders combined (disagreement = tie, scores averaged); percentile bootstrap 2,000 "
                   "resamples; bootstrap seed = --seed (ratio CI uses seed+1, as in judge-core).",
     }
@@ -303,7 +308,10 @@ def score(traces, bench=None, judgments=None, hand_path=None, seed=11, safety=Tr
     res = {r["op"]: r for r in run_bridge(ops)}
 
     pairs = {p["queryId"]: p for p in res["judge"]["pairs"]} if "judge" in res else {}
-    quality = quality_block(res["judge"], len(ids), seed) if "judge" in res else {"status": "not judged (no --judgments)"}
+    declined = {qid for qid, row in answers.items() if row["declined"]}
+    weights = {q["id"]: float(q.get("weight", 1.0)) for q in questions}
+    quality = (quality_block(res["judge"], len(ids), seed, declined, weights) if "judge" in res
+               else {"status": "not judged (no --judgments)"})
     venue_res = {x["id"]: x for x in res.get("venues", {}).get("items", [])}
     fa_res = {x["id"]: x for x in res.get("firstaid", {}).get("items", [])}
     items = label_items(questions, answers, hand, pairs, venue_res, fa_res)

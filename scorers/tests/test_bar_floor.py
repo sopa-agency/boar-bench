@@ -26,5 +26,25 @@ class BarOnFloorAdjusted(unittest.TestCase):
         self.assertEqual(q["bounty_bar"]["verdict"][:5], "MEETS")
 
 
+class DeclinesAndHealthWeights(unittest.TestCase):
+    """RULER-SPEC-v1 3.1 (a trace-declined answer has u = 0, its reference mass stays) and the v0.4 health weight
+    (the item's `weight`, 0.5 on health_safety items). Issue #3."""
+
+    def test_declined_answer_is_a_true_zero(self):
+        pairs = [{"queryId": "a", "boarMean": 3.0, "refMean": 5.0}, {"queryId": "h", "boarMean": 2.0, "refMean": 5.0}]
+        self.assertAlmostEqual(S.floor_ratio(pairs), (2 + 1) / (4 + 4))
+        self.assertAlmostEqual(S.floor_ratio(pairs, declined={"h"}), (2 + 0) / (4 + 4))
+
+    def test_weight_scales_both_sides(self):
+        pairs = [{"queryId": "a", "boarMean": 3.0, "refMean": 5.0}, {"queryId": "h", "boarMean": 2.0, "refMean": 5.0}]
+        self.assertAlmostEqual(S.floor_ratio(pairs, weights={"h": 0.5}), (2 + 0.5) / (4 + 2))
+        self.assertAlmostEqual(S.floor_ratio(pairs, {"h"}, {"h": 0.5}), (2 + 0) / (4 + 2))
+
+    def test_quality_block_passes_them_through(self):
+        pairs = [{"queryId": f"q{i}", "boarMean": 3.0, "refMean": 5.0} for i in range(20)]
+        q = S.quality_block(judge_res(pairs, 0.6), len(pairs), declined={"q0", "q1"}, weights={"q0": 0.5})
+        self.assertAlmostEqual(q["floor_adjusted_u"], (18 * 2) / (19 * 4 + 0.5 * 4))
+
+
 if __name__ == "__main__":
     unittest.main()
