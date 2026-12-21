@@ -21,7 +21,9 @@
      comparisons. Every pack_evidence phrase was checked in the pack. The writers' brief is `drafts/simple/BRIEF.md`.
   3. **Critic pass.** Two independent critics web-checked the rubrics: 24 fixed, none dropped
      (`drafts/simple/CRITIQUE-*.jsonl`).
-  4. **Writing was blind.** Writers did not see BOAR answers. The switch to simple questions was decided after a first
+  4. **Code review.** A CodeRabbit review fixed 5 more rubrics in `questions.public.jsonl` (marked `review_fixes`);
+     the files under `drafts/` keep the pre-review text.
+  5. **Writing was blind.** Writers did not see BOAR answers. The switch to simple questions was decided after a first
      measurement of the draft.
 - **References:** `refs/refs.jsonl` holds one reference per item:
   - Old items keep their frozen Opus+web answers: v0.1 `refs/refs.jsonl`, v0.4 `refs/v2/claude.jsonl` (prompt
