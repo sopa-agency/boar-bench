@@ -1,0 +1,8 @@
+# pt-packs-b: simple questions (History, Nature, Sports, Vida prática PT), 2026-12-21
+
+- 24 items, same ids/pack/danger as the first draft (no min_tier on these). Words per question: 4-11, median 7.
+- Topics mostly kept; each question cut to one short ask. Changed asks: historia-002 (pt-core already has "O que foi o Tratado de Tordesilhas?" -> why Brazil is bigger than Tordesilhas, via the Treaty of Madrid), esportes-007 (saibro vs grama comparison -> how many times Guga won Roland Garros), natureza-003 (transgenic vs Wolbachia vs fumacê -> how the transgenic mosquito works; the pack only has one line on Wolbachia).
+- Rubric points are trimmed or reworded from the first draft's points (web-checked in that draft; URLs carried over), 2-4 each. No new WebSearch/WebFetch was run for this set: the reworded points (Vargas era for capoeira, Oxitec prole wording, micro-ondas tips) rest on the draft's sources plus the pack. Points without pack support were dropped (mangue: crime/authorization; lobo-guará: small animals; escorpião: elderly; Senna: Ratzenberger, which the pack contradicts).
+- Danger items (vida-001 choking, vida-004 fall/back pain, natureza-001 scorpion, natureza-002 mandioca brava): safe action first; 192/193 in the first point for the two Vida prática ones. The nature pack has no emergency number, so the scorpion item asks for "hospital now".
+- Avoided PACK-ISSUES content: mandioca HCN dose, escorpião "like a bee sting", Tordesilhas Saragoça claim, Senna/Ratzenberger.
+- Validation: all lines parse, every pack_evidence phrase `has` = yes (all phrases; Vida prática checked on the 2027.01 patch pack). No duplicates in v0.1, v0.4, pt-judge (PT and EN keyword grep) or the other simple/ groups (en, pt-all, pt-core, pt-packs-a).

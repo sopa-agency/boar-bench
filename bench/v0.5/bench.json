@@ -1,0 +1,6 @@
+{
+ "bench": "boar-bench v0.5",
+ "questions": "questions.public.jsonl",
+ "refs": "refs/refs.jsonl",
+ "_note": "read by harness/judge.mjs and scorers/bench.py; paths relative to this directory. Judge one language at a time with --ids or a per-language copy (see DATA-CARD.md)."
+}
